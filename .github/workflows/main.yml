@@ -1,0 +1,31 @@
+name: github-actions-integration
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  
+  pull-common:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout primary repo
+        uses: actions/checkout@v4
+        with:
+          path: main-app
+      - name: Checkout common repo
+        uses: actions/checkout@v4
+        with:
+          repository: ryand-sudo/common-repo
+          token: ${{ secrets.REPO_SECRET }}
+          path: common-repo
+          
+      - name: check directories
+        run: |
+          echo "showing main repository files"
+          ls -alh main-app
+          echo "showing common repository files"
+          ls -alh common-repo
+          
+        
+  
